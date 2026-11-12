@@ -183,13 +183,24 @@ noisy as a two-judge average. It is not, by itself, a statement that a bad outpu
 independent chances to be caught; detection has its own effective-n, and the two move together
 but are not the same number. Keep those wires uncrossed and the rest of this follows.
 
-That 2.18 is also close to a *ceiling*: a direct measurement on a separate panel (below) finds
-the mean pairwise co-failure correlation φ̄ ≈ 0.486, so the effective-n saturates at 1/φ̄ ≈ 2.06
-as the panel grows — no panel size buys more than about two. That ceiling is the headline, and
-it is deliberately free of any particular panel size: it is a property of the correlation, not
-the headcount. Nine judges already spend you to 89% of the way there; thirty-two judges reach
-96.8%; the infinite panel buys only the last 3%. Going from nine judges to infinitely many buys
-you 0.216 effective judges.
+A second panel lands in the same neighborhood by a different route. A direct measurement on a
+*separate* panel (the 32-judge ChaosNLI/alphaNLI panel worked below — a different task, a
+different judge pool) finds the mean pairwise co-failure correlation φ̄ ≈ 0.486, so *that*
+panel's Kish effective-n saturates at 1/φ̄ ≈ 2.06 as it grows: adding judges past the first
+few buys it almost nothing. For that panel the saturation is a property of its correlation, not
+its headcount — nine judges would already spend it 89% of the way there, thirty-two judges reach
+96.8%, and the infinite panel buys only the last 3%.
+
+So two panels — Kohli's nine frontier judges at n_eff 2.18, and a 32-judge NLI panel saturating
+near 2.06 — both land close to two, by different methods on different tasks. That is suggestive,
+and it is consistent with this article's accuracy→correlation theme: frontier panels tend to
+correlate, so it would be no surprise if "about two" recurs. But note the discipline this article
+holds itself to elsewhere (the 2.17-vs-2.18 toy coincidence below): two numbers landing near each
+other across *different* panels are a rhyme worth investigating, not a proof. Kohli's 2.18 is one
+panel's measured effective-n; the 2.06 is a *different* panel's saturation ceiling. Neither bounds
+the other, and neither licenses the universal claim that *every* panel saturates near two. What
+they jointly support is weaker and still worth saying: on the frontier panels anyone has measured,
+the effective count keeps coming back around two.
 
 Every practitioner guide asks the same question: is each judge calibrated? It's a good
 question. None of them asks the other one: are your judges actually independent — and if not,
