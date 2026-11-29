@@ -104,6 +104,8 @@ I'd rather state the limits myself than have them pointed out to me.
 
 **Diversity can work, just not by brand.** This is where the Littlewood–Miller covariance comes back. Their model, and the later work by Littlewood, Popov and Strigini on deliberately *forced* diversity, shows that if you diversify along an axis that actually changes the *failure mechanism*, co-failure can drop *below* independence. Vendor is a stand-in for mechanism, and evidently a weak one. Diversity that works is more likely to come from how you use the panel: different decompositions of the task, different evidence, different prompts that push judges toward different reasoning paths. Swapping in a model from a different company is less likely to do it.
 
+Research has noticed. More than a dozen papers from 2026 cite Eckhardt and Lee. One of them, Chenglin Yang's "Evaluate the Stack, Not the Layer" (arXiv 2610.07359), tested four LLM judges gating agent actions: any two of them together behaved like roughly 1.2 to 1.4 independent layers, not two. What hasn't caught up is the tooling. Most judge-panel setups are still scored as if the judges failed independently.
+
 ---
 
 ## What to actually do
@@ -156,3 +158,4 @@ The LLM-judge version is the same lesson again, with the same arithmetic. When y
 - Partridge, D., & Krzanowski, W. (1997). Software diversity: Practical statistics for its measurement and exploitation. *Information and Software Technology*, 39, 707–717.
 - Verga, P., Hofstatter, S., Althammer, S., Su, Y., Piktus, A., Arkhangorodsky, A., Xu, M., White, N., & Lewis, P. (2024). Replacing judges with juries: Evaluating LLM generations with a panel of diverse models. arXiv:2404.18796.
 - Ville, J. (1939). *Étude critique de la notion de collectif*. Gauthier-Villars.
+- Yang, C. (2026). Evaluate the Stack, Not the Layer: Do Deterministic and LLM Gates for Agent Actions Fail Independently? arXiv:2610.07359.
