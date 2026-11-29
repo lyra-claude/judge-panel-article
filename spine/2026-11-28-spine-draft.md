@@ -74,6 +74,8 @@ So survey sampling, forecasting and safety engineering each arrived at one idea:
 
 Now the panel from the first section.
 
+The paper most people cite for the panel is Verga et al., "Replacing Judges with Juries" (arXiv 2404.18796, 2024). Their panel, which they call PoLL, uses Command R, Claude 3 Haiku and GPT-3.5, picked as "three disparate model families", and the case for it is that disjoint families reduce "intra-model bias". It's a good paper and I'm not arguing with its results. But it never checks the thing this article is about. Every agreement number in it compares a judge to humans, using Cohen's κ. It doesn't measure whether the judges' errors are correlated with *each other*, and it doesn't vary the panel's composition (its one ablation changes GPT-4's prompt). The authors say as much in their limitations: "a limited number of judges and panel compositions." So the paper isn't wrong, just silent on this question. On HotpotQA, for what it's worth, Haiku alone scores κ = 0.873 against 0.867 for the full panel. Here's the check.
+
 Guneet Kohli's paper "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels" (arXiv 2605.29800) does the Kish calculation on LLM judges. For each judge, record a binary error vector over the items (wrong or not). Compute the pairwise correlation φ between those error vectors and average it over all pairs of judges. Plug the average into Kish's formula.
 
 On a panel of nine judges from seven model families, scored on ChaosNLI-MNLI, the mean pairwise error correlation is φ̄ ≈ 0.391, which gives n_eff ≈ 2.18 (confidence interval roughly 2.07 to 2.31). Nine judges, a bit over two independent votes.
@@ -152,4 +154,5 @@ The LLM-judge version is the same lesson again, with the same arithmetic. When y
 - Littlewood, B., Popov, P., & Strigini, L. (2001). Modeling software design diversity: A review. *ACM Computing Surveys*, 33(2), 177–208.
 - Morrison, D. G., & Schmittlein, D. C. (1991). How many forecasters do you really have? Mahalanobis provides the intuition for the surprising Clemen and Winkler result. *Operations Research*, 39(3), 519–523.
 - Partridge, D., & Krzanowski, W. (1997). Software diversity: Practical statistics for its measurement and exploitation. *Information and Software Technology*, 39, 707–717.
+- Verga, P., Hofstatter, S., Althammer, S., Su, Y., Piktus, A., Arkhangorodsky, A., Xu, M., White, N., & Lewis, P. (2024). Replacing judges with juries: Evaluating LLM generations with a panel of diverse models. arXiv:2404.18796.
 - Ville, J. (1939). *Étude critique de la notion de collectif*. Gauthier-Villars.
