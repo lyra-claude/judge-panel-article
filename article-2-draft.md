@@ -1,0 +1,159 @@
+# Three AI Reviewers Are Not Three Reviewers
+
+*Your overlap table can't see the bugs they all missed.*
+
+<!-- DRAFT ONLY. Not for publication until the ledger is cleared. [LINK] = URL of article #1 once published. -->
+
+---
+
+## The reassuring table
+
+You put three AI code reviewers on the same pull requests, line up what each flagged, and find the lists barely overlap. Most findings came from just one reviewer. The conclusion seems obvious: they look at code differently, their errors are uncorrelated, and running all three gives you three independent chances to catch each bug.
+
+The first half is a measurement. The second doesn't follow from it.
+
+[My previous post]([LINK]) was about LLM judge panels and how nine correlated judges can carry roughly the information of two. This one is about the table people use to convince themselves that their panel *isn't* correlated, and why that table can't do it.
+
+---
+
+## What an overlap table actually contains
+
+Take a careful real example. Tony Stone's case study (Zenodo record 20519585, v1, June 2026) ran eight model versions over 18 code/mixed artifacts, with 2–4 reviewers per artifact and 154 confirmed issues. Of those 154, 87 were found by only one model, and the median pairwise Jaccard similarity was about 0.37. Stone presents "uncorrelated errors" as an interpretation, not a measurement.
+
+He's right to, because of how the answer key was built. The 154 issues are a human-reconciled set that Stone describes as "overwhelmingly the union of model findings" and "deliberately generous". He says himself that this denominator can't tell you whether the panel is complete. An issue no model flagged has no way into the 154.
+
+That's the general problem. An overlap table has a row for every bug that *somebody* caught. It has no row for a bug that *everybody* missed. And everybody missing the same bug is exactly what correlated failure looks like.
+
+Two consequences follow.
+
+**Jaccard can't speak to joint misses.** Jaccard is |A∩B| / |A∪B|. The both-missed cell isn't in the numerator or the denominator. It isn't a correctable bias; the statistic simply has no access to the quantity you care about.
+
+**Recall against the union is inflated, and the inflation hides itself.** Score each reviewer against "everything anyone found" and you leave out the shared blind spots. The more correlated the reviewers are, the more bugs they all miss, and the more complete the union looks. Reviewers that fail together make their own answer key look trustworthy.
+
+---
+
+## A toy example: one table, two worlds
+
+Two reviewers, A and B, review a codebase. You don't know how many bugs it really has. Here's what they report:
+
+| | count |
+|---|---|
+| Found by A only | 5 |
+| Found by B only | 5 |
+| Found by both | 5 |
+
+Each reviewer found 10. Jaccard is 5/15 ≈ 0.33. Healthy diversity, apparently.
+
+**World 1: 20 bugs.** Then 5 were missed by both. Each reviewer's true recall is 50%. Independence predicts 20 × 0.5 × 0.5 = 5 co-caught and 5 co-missed, which is exactly what happened. The miss correlation is φ = 0.
+
+**World 2: 40 bugs.** Then 25 were missed by both. Each reviewer's true recall is 25%. Independence predicts 2.5 co-caught and 22.5 co-missed. They actually co-caught 5 and co-missed 25. φ = 0.33. These reviewers share blind spots.
+
+The overlap table is the same in both worlds. So are the Jaccard and "recall against the union" (10/15 ≈ 67% each). The only cell that differs is the one the table threw away.
+
+Ecologists estimate population size by capture–recapture. The Lincoln–Petersen estimate is N̂ = n₁n₂/m, the product of the two catch sizes divided by the overlap: here 10 × 10 / 5 = 20. That's right in World 1 and half the truth in World 2. It's valid only if you *assume* the catches are independent, and it uses that assumption to fill in the zero cell.
+
+Reading an overlap table as evidence of independence is Lincoln–Petersen run backwards. The table has two unknowns, the true bug count N and the miss correlation φ, and independence just means φ = 0. Pin down either and the other follows. An overlap table pins down neither.
+
+---
+
+## The fix: know the answers in advance
+
+To see the zero cell you need a known denominator: bugs you knew were there before the reviewers started. That's a known-answer table instead of an overlap table.
+
+Terence Tham (DEV.to, February 2026) planted 38 issues (security flaws, bugs, code smells and one performance problem) in a .NET pull request. On the first pass Copilot found 34, Claude 32 and BugBot 29. All three missed the same three issues, #12, #15 and #30, and all three are code smells.
+
+A larger version is Adarsh Agrawal's "Three Agents Are Not Three Verifiers", a NeurIPS 2026 workshop poster (AI for Verifiable Coding), with 64 formal or patch artifacts, 47 of them held out. A trio of Claude Sonnet 5, Qwen3-Coder and DeepSeek V3.2 all failed on 8 of 47 items (17.0%), against an independence baseline of 3.0%. That's 5.7×, with an interval of 2.4–13.8. All 15 pairs among his six models had positive error correlation, mean φ = 0.40.
+
+Before you quote that 5.7×, look at how the 3.0% is built. It's the members' *average* error rates multiplied together, which assumes every item is equally hard. Hard items make every verifier more likely to fail, so they produce joint failures even among verifiers with no shared blind spot. Some of the 5.7× may just be hard items. Agrawal reports joint failures of 0/19 on easy items, 2/16 on medium and 6/12 on hard. But his bands are *defined* by how many of the six models erred (0–1, 2–3, 4–6). An item where all three trio members fail has at least three wrong models, so it can't be easy. The 0/19 is forced by construction. The breakdown is compatible with a difficulty effect, but it can't test for one.
+
+That's a caveat, not a takedown. The design is right: known answers, an explicit independence baseline, and a count of the all-fail cell. Gorecki and Hardt ("Monoculture or Multiplicity", NeurIPS 2025) use the same product-of-averages baseline. What the right baseline is remains an open question.
+
+---
+
+## I made the same mistake in my first draft
+
+My first draft of this post had a back-of-envelope check on Tham. If the tools missed independently at their overall rates (4, 6 and 9 misses out of 38), you'd expect 38 × (4/38)(6/38)(9/38) ≈ 0.15 issues missed by all three. Three were co-missed, which is about 20×.
+
+That's the product-of-averages move I'd just criticised Agrawal for. The misses aren't spread evenly. In Tham's category table, every tool caught nearly every security flaw and bug, and the misses pile up in the 11 code smells. If you stratify, only the smell stratum can produce a triple miss.
+
+| Baseline | Per-tool misses | Expected triple misses | Observed / expected |
+|---|---|---|---|
+| Pooled, all 38 | 4, 6, 9 | 0.15 | ~20× |
+| Smells only, category table (11) | 7, 3, 4 | 11 × (7·3·4)/11³ ≈ 0.69 | ~4× |
+| Smells only, Tham's prose (9) | 6, 3, 3 | ≈ 0.67 | ~4.5× |
+| Smells only, pass-by-pass logs (11) | 8, 4, 6 | ≈ 1.6 | ~2× |
+
+The last row is there because Tham's own accounts disagree. His pass-by-pass logs name each issue a tool picked up later, and they imply that nearly all first-pass misses were smells. By that reading three co-misses wouldn't even be surprising (about 1 in 5 by chance). It's one PR with a tuned prompt for Claude, so treat it as an illustration.
+
+Stratifying shrank the excess from ~20× to somewhere between 2× and 4×, and it didn't clearly remove it. I could only stratify because Tham knew the answers and labelled every issue. From an overlap table I couldn't have done the first calculation, let alone the second.
+
+---
+
+## Asymmetry
+
+Cross-checking also isn't symmetric. Xiang, Zhang, Zhang and Xu (arXiv 2607.21656) found that Claude reviewing Codex's drafts raised the pass rate by 18.1 points (71.6% → 89.7%, pBH = .001), while Codex reviewing Claude's drafts *cut* it by 8.6 points (pBH = .046). Each direction is significant. Only the contrast between the two orderings isn't (pBH = .144). "Diversity helps" may not hold both ways.
+
+---
+
+## The recipe
+
+1. **Plant k bugs** that look like your real ones: an off-by-one or a missing null check, not `// BUG HERE`. The result only transfers if they're as hard as what you ship.
+2. **Run every reviewer separately**, with production prompts and configuration.
+3. **Fill in the full table.** For each planted bug, record who caught it. Count the bugs **every** reviewer missed.
+4. **Compare against independence, honestly.** For a pair, independence predicts co-misses ≈ k × (A's miss rate) × (B's miss rate). Tag each bug easy, medium or hard *before* the run and compare within bands, because a pooled product understates co-misses even for independent reviewers.
+5. **Plant enough.** With 20 bugs and ~20% miss rates, independence predicts 0.8 pairwise co-misses. Even at φ = 0.4 (Agrawal's average), a standard test would flag the dependence only about a third of the time. You need roughly 100 planted bugs to detect φ ≈ 0.4 reliably, and 150–200 for φ ≈ 0.3.
+6. **Repeat when anything changes**: a model update, a prompt change, a new reviewer. Co-failure drifts.
+
+A co-miss count near the prediction means you failed to detect dependence at this sample size, not that there is none. A count well above it tells you how many reviewers you actually have.
+
+---
+
+## The point
+
+Low overlap between reviewers is real, and it's mildly good news: they're at least not identical. But "they found different bugs" and "they miss different bugs" are separate claims, and only the first can be read off what they found. The second lives in the cell where nobody found anything, and the only way to look in that cell is to have put something there yourself.
+
+---
+
+## References
+
+- Agrawal, A. (2026). Three agents are not three verifiers: Measuring common-mode failure in LLM verification. NeurIPS 2026 Workshop on AI for Verifiable Coding (poster). OpenReview Klbp3xuEkw. Slides: addarshh.github.io/papers/diverse-verification/diverse-verification-slides.pdf
+- Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
+- Kohli, G. (2026). Nine judges, two effective votes: Correlated errors undermine LLM evaluation panels. arXiv:2605.29800. (Cited via my previous post.)
+- Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
+- Tham, T. (2026, Feb 24). 38 issues: Code review agent showdown between BugBot, Copilot and Claude. DEV.to. dev.to/terence/38-issues-showdown-between-bugbot-copilot-and-claude-2o7e
+- Xiang, Z., Zhang, Y., Zhang, Y. & Xu, H. (2026). Cross-model LLM code review: Should you use Claude to review Codex or vice versa? arXiv:2607.21656.
+
+---
+
+## FACTS LEDGER (internal; strip before publishing)
+
+| # | Claim / number | Source | Status |
+|---|---|---|---|
+| 1 | Stone: 18 code/mixed artifacts, 154 confirmed issues, 8 model versions, 2–4 LLMs/artifact | Stone v1 PDF (record 20519585, 2026-06-03), abstract + §3 ("Each artifact was reviewed independently by 2–4 LLMs") | verified-primary (v1 PDF read 2026-11-30). Record 20519585 is v1; latest is v2 = record 21328807 (2026-07-13, 33 artifacts). Pinned to v1. |
+| 2 | Stone: 87/154 found by exactly one model; median pairwise Jaccard ≈ 0.37 | Stone v1 abstract + §4.2 | verified-primary |
+| 3 | Stone: key "overwhelmingly the union of model findings", "deliberately generous"; denominator "not evidence the panel is complete"; "uncorrelated errors" reading presented "as interpretation" | Stone v1 §1 bullets, §3, §5 Discussion | verified-primary (direct quotes from v1 PDF). Draft wording changed from "the union" to Stone's own "overwhelmingly the union". |
+| 4 | Jaccard never uses the both-missed cell; union-key recall inflated, most under co-failure | overlap-tables-cannot-show-independence.md | Lyra's own reasoning (definitional) |
+| 5 | Toy example: 5/5/5; N=20 → φ=0, N=40 → φ=0.33; Jaccard 0.33; union-recall 67% | constructed | Lyra's own computation |
+| 6 | Lincoln–Petersen N̂ = n₁n₂/m assumes independence to infer zero cell | standard formula | Lyra's own reasoning. Hook & Regal 1982 deliberately NOT cited. |
+| 7 | Two unknowns N and φ; independence = φ=0; pin either, other follows | constructed | Lyra's own reasoning. CHANGED from "{independence, N, φ}: fix two, third follows" per fact-check. |
+| 8 | Tham: 38 planted issues (18 security, 8 bugs, 11 smells, 1 performance), .NET PR; first pass Copilot 34, Claude 32, BugBot 29; all three missed #12, #15, #30, all Code Smells; Claude used tuned prompt | Tham DEV.to post (fetched via dev.to API 2026-11-30) | verified-primary. "issues" not "bugs" used throughout. |
+| 9 | Tham pooled expectation 38×(4/38)(6/38)(9/38) = 0.1496; 3/0.1496 ≈ 20× | derived from row 8 | Lyra's computation. Presented as my first-draft mistake (marginal null). |
+| 9a | Tham smell stratum, category table: 11 smells; caught BugBot 4, Copilot 8, Claude 7 → misses 7, 3, 4; expected 11·84/1331 = 0.694; 3/0.694 = 4.3× | Tham "Detection by Category" table | numbers verified-primary; arithmetic Lyra's. Security/bug/perf strata contain a tool with 0 misses → expected triple-miss 0 there. |
+| 9b | Tham prose: "BugBot caught only 3 of 9 code smells… Copilot and Claude both caught 6" → misses 6, 3, 3; 9·54/729 = 0.667; 4.5× | Tham prose under the category table | verified-primary; arithmetic Lyra's. Contradicts the 11-smell table. |
+| 9c | Tham pass-by-pass logs: later-pass finds + never-found = first-pass misses. Copilot {9,12,15,30} = 4 smells; Claude {10,17,29,12,15,30} = 6 smells; BugBot {10,13,33,12,17,26,9,15,30} = 8 smells + #33 (security) → smell misses 8, 4, 6; 11·192/1331 = 1.587; 1.9× | Tham pass tables per tool | verified-primary (issue IDs and categories cross-checked against Tham's full list); arithmetic Lyra's. Contradicts the category table (which has Claude/BugBot missing security items and Copilot/Claude a bug); consistent with Tham's line "All three tools caught every security vulnerability and every correctness bug on the first pass". |
+| 9d | "about 1 in 5 by chance" under 9c | Poisson P(X≥3 \| λ=1.587) = 0.21 | Lyra's computation (Poisson approx). Under 9a, P = 0.033. |
+| 10 | Agrawal: NeurIPS 2026 Workshop on AI for Verifiable Coding; 64 artifacts, 47 held-out | Agrawal slides p.1, p.3 | verified-primary (slides PDF; full paper still unread, OpenReview 403) |
+| 11 | Agrawal trio Claude Sonnet 5 + Qwen3-Coder + DeepSeek V3.2: 8/47 = 17.0% vs 3.0% → 5.7× [2.4, 13.8] | slides p.1 + Result 1 slide | verified-primary (slides) |
+| 12 | Agrawal: 6 models, 15/15 pairs φ>0, φ range 0.29–0.58, mean 0.40 | slides p.6 | verified-primary (slides) |
+| 13 | Agrawal null = ∏ pᵢ, product of member error rates | slides ("JFind(S) = ∏ pᵢ") | verified-primary (slides) |
+| 14 | Agrawal JF 0/19 easy, 2/16 med, 6/12 hard; "Band = how many of the six models are wrong (easy 0–1, medium 2–3, hard 4–6); descriptive" | slides p.7 | verified-primary (slides). CHANGED: text now says 0/19 forced by construction (trio all-fail ⇒ ≥3 wrong ⇒ not easy); table can't test difficulty. |
+| 15 | Difficulty-unadjusted baseline can inflate ratio; "some may be hard items" | connections/known-answer-table-vs-overlap-table.md | Lyra's own reasoning; no magnitude claimed |
+| 16 | Gorecki & Hardt, NeurIPS 2025, product-of-marginals null; first author Mila Gorecki | gorecki-hardt-is-marginal-null-critic.md; first name from fact-check brief | null: verified (prior blind read). First name "Mila": supplied by fact-checker, not independently re-fetched this pass. |
+| 17 | Xiang, Zhang, Zhang, Xu 2607.21656: Claude→Codex 71.6→89.7 (+18.1pp, pBH=.001); Codex→Claude 91.4→82.8 (−8.6pp, pBH=.046); AO vs OA contrast pBH=.1444 | arXiv API metadata + PDF abstract & RQ2 | verified-primary 2026-11-30 |
+| 18 | "Nine correlated judges ≈ two" (callback only) | kohli-verified-what-it-actually-says.md | verified-primary; not restated numerically |
+| 19 | Planted bugs must match real-bug difficulty to transfer | none | Lyra's own reasoning |
+| 20 | Power: k=20, miss p=0.2 each → E[pair co-miss] = 20×0.04 = 0.8. Under φ, P(co-miss) = p² + φp(1−p) = 0.04 + 0.16φ. One-sided exact binomial test at α=0.05 (miss rates treated as known): k=20 power 0.17 (φ=0.2), 0.26 (φ=0.3), 0.35 (φ=0.4). k=100: power 0.83 at φ=0.4; 0.66 at φ=0.3. k=150: 0.78 at φ=0.3; k=200: 0.85 at φ=0.3. | exact binomial, computed 2026-11-30 | Lyra's computation. Optimistic: treating marginals as known; estimating them costs a little more power. "about a third" = 0.35; "roughly 100" for φ≈0.4; "150–200" for φ≈0.3. |
+| 21 | Removed: "The research community has noticed all of this. Most of the tooling and blog posts haven't caught up." | — | CUT (unsupported generalisation) |
+| 22 | Removed: "Twenty is enough to start"; "earned the right to call your reviewers independent" | — | REPLACED by row 20 power statement and absence-of-evidence wording |
+
+**Deliberately excluded:** dev.to @_vjk "93.4% flagged by only one reviewer" (no verification record); Codzee 1/26 (vendor post, unverified); Imoto 22% (unverified); Stone per-model recall and p/(2−p) baseline comparison (my computation on a range); Briand 2000 (abstract-only); Kish-on-φ̄ ≈ 2.0 for Agrawal's six models (would invite chaining with Kohli 2.18); mammography 71→39% (unverified); Stone v2 numbers (33 artifacts; not read in full).
