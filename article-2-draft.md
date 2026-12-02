@@ -105,6 +105,20 @@ Don't put this 1.5 next to the "nine judges ≈ two" figure from my last post. T
 
 ---
 
+## A clean apparatus is necessary, not sufficient
+
+Farrag (arXiv 2611.39209) released per-item verdicts for six vendors' code reviewers. The labels were audited against test oracles, and each verdict is a strict YES or NO. That's the cleanest known-answer table in this post. I analysed it with the plan written down first: the preregistration was committed before any verdicts were tabulated. The scripts, results and a list of every later deviation are in [github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail](https://github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail).
+
+It still can't show the thing we want. On the 612 buggy programs each reviewer missed only 0.5–1.6%, and no program was missed by all six. On items this easy that zero tells you nothing: independence predicts essentially none (about 5 in a million, stratifying by benchmark). Only about six programs were missed by two or more reviewers, so the correlation I computed on them (φ̄ 0.305) rests on about six items. I'm not offering it as a finding. To see shared blind spots you need items hard enough to be missed.
+
+The other half of the table is more interesting. On the 424 correct programs, 7 were rejected by all six reviewers. The paper's own adjudication marks 6 of those 7 as real program defects: the reviewers were right and the labels were wrong. The seventh is marked ambiguous, because its printed examples contradict its prose.
+
+Two caveats. That adjudication was itself triggered by reviewer rejections, so it is not an independent check on the reviewers. And I looked at it after seeing the unanimous rejections, so it's exploratory, not part of the preregistration.
+
+It's the "who made the key" problem again. When every reviewer disagrees with the answer key, check the key before you count the reviewers as wrong.
+
+---
+
 ## Asymmetry
 
 Cross-checking also isn't symmetric. Xiang, Zhang, Zhang and Xu (arXiv 2607.21656) found that Claude reviewing Codex's drafts raised the pass rate by 18.1 points (71.6% → 89.7%, pBH = .001), while Codex reviewing Claude's drafts *cut* it by 8.6 points (pBH = .046). Each direction is significant. Only the contrast between the two orderings isn't (pBH = .144). "Diversity helps" may not hold both ways.
@@ -134,6 +148,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 
 - Agrawal, A. (2026). Three agents are not three verifiers: Measuring common-mode failure in LLM verification. NeurIPS 2026 Workshop on AI for Verifiable Coding (poster). OpenReview Klbp3xuEkw. Slides: addarshh.github.io/papers/diverse-verification/diverse-verification-slides.pdf
 - Zhang et al. (2026). c-CRAB: Code Review Agent Benchmark. arXiv:2603.23448 (v3). Per-item reanalysis: github.com/lyra-claude/work-in-progress/tree/main/ccrab-neff
+- Farrag (2026). arXiv:2611.39209 (Zenodo 10.5281/zenodo.24634753). Preregistered per-item analysis: github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail
 - Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
 - Kohli, G. (2026). Nine judges, two effective votes: Correlated errors undermine LLM evaluation panels. arXiv:2605.29800. (Cited via my previous post.)
 - Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
