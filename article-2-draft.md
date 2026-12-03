@@ -6,6 +6,28 @@
 
 ---
 
+## The formula and the sentence
+
+On 30 November 2026 GitHub published a post on how Copilot code review now runs several AI reviewers on each pull request ("More agents, fewer blind spots: Inside GitHub Copilot code review", by Alejandro Carderera de Diego and Timothée Defoin). Early on it gives the arithmetic:
+
+> "if each reviewer has probability p of finding a particular bug, the probability that at least one of n independent reviewers finds it is 1 − (1 − p)^n. In our example, p = 0.6."
+
+Two runs of the same reviewer give 84%. Three give 94%.
+
+A few paragraphs later:
+
+> "Some bugs remain difficult for a given model to flag, no matter how many times it reviews a pull request."
+
+That sentence refutes the formula for the very case it was illustrated with. A bug that is hard for a model on every run is a bug the runs miss together. The formula treats each run as a fresh, independent draw; the sentence says that for some bugs they are not. The post leaves the two statements a few paragraphs apart and never reconciles them. The word "correlation" doesn't appear.
+
+To be fair, the post's practical direction is right: combining models that fail differently buys more than rerunning one. And its headline number for that is a measurement, not the formula: "At $3 per pull request, combining these two models raises the share of critical bugs caught on ReviewBench by 4.9 percentage points, from 61.3% to 66.2%."
+
+The problem is that the formula is the memorable part. It's the wrong tool for sizing the benefit, and readers will carry it off and apply it to their own panels. How wrong it is depends on how often reviewers miss together, and that can be large even across different tools. In the c-CRAB benchmark discussed below, four different code-review tools all missed 137 of 234 known-answer items, where independence at each tool's own miss rate predicts about 74. By Kish's effective-number measure that's about 1.5 independent reviewers, not four (with a caveat about a shared revision step, below). In Tham's 38-issue test, three different tools missed the same three issues.
+
+The formula needs to know how often every reviewer misses. This post is about that cell: why the usual table can't see it, and how to count it.
+
+<!-- previous opening, kept for comparison -->
+
 ## The reassuring table
 
 You put three AI code reviewers on the same pull requests, line up what each flagged, and find the lists barely overlap. Most findings came from just one reviewer. The conclusion seems obvious: they look at code differently, their errors are uncorrelated, and running all three gives you three independent chances to catch each bug.
@@ -149,6 +171,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Agrawal, A. (2026). Three agents are not three verifiers: Measuring common-mode failure in LLM verification. NeurIPS 2026 Workshop on AI for Verifiable Coding (poster). OpenReview Klbp3xuEkw. Slides: addarshh.github.io/papers/diverse-verification/diverse-verification-slides.pdf
 - Zhang et al. (2026). c-CRAB: Code Review Agent Benchmark. arXiv:2603.23448 (v3). Per-item reanalysis: github.com/lyra-claude/work-in-progress/tree/main/ccrab-neff
 - Farrag (2026). arXiv:2611.39209 (Zenodo 10.5281/zenodo.24634753). Preregistered per-item analysis: github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail
+- Carderera de Diego, A. & Defoin, T. (2026, Nov 30). More agents, fewer blind spots: Inside GitHub Copilot code review. GitHub Blog. https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
 - Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
 - Kohli, G. (2026). Nine judges, two effective votes: Correlated errors undermine LLM evaluation panels. arXiv:2605.29800. (Cited via my previous post.)
 - Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
@@ -190,5 +213,9 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 | 23 | c-CRAB: 234 items (human review comments → tests), 184 PRs, 4 tools; pass 75/47/58/54 = 32.1/20.1/24.8/23.1%; union 97 | arXiv 2603.23448v3 Table 5 + union, as recorded in ccrab-neff/scripts/PREREG.md; reproduced from public per-item data (RESULTS.md validation PASSED) | paper numbers via PREREG; reproduced exactly by Lyra's script. Title/author string "Zhang et al." from brief, not re-fetched. |
 | 24 | 137 all-four-miss = 234 − 97 | ccrab-neff/scripts/RESULTS.md | by construction |
 | 25 | φ̄ 0.549 (cluster CI 0.464–0.630); n_eff 1.51 (cluster CI 1.38–1.67); marginal null 73.5, ratio 1.86; repo-stratified null 78.8 (15 strata), ratio 1.74 (cluster CI 1.43–1.94); S1 n_eff 1.50 | ccrab-neff/scripts/RESULTS.md (analyse.py + sensitivity.py, seed 20261201, 2000 reps) | Lyra's own reanalysis (pre-registered). Caveats in text: shared Sonnet-4.6 revision agent ⇒ PIPELINE n_eff; repo-only stratification; not a paper figure. NOT chained to Kohli 2.18 (different estimand). |
+| 26 | GitHub post: authors, date, title, URL; Quote A ("if each reviewer… p = 0.6."), 84% two runs / 94% three; Quote B ("Some bugs remain difficult…"); Quote C ("At $3 per pull request… 61.3% to 66.2%.") | github.blog post (fetched 2026-12-03, HTML text search) | verified-primary; quotes exact. |
+| 27 | Post never uses the word "correlation" | same fetch: case-insensitive search for "correlat" in rendered text = 0 hits | verified-primary (2026-12-03) |
+| 28 | Formula vs Quote B unreconciled; formula = wrong tool for sizing benefit; post's direction (mixing helps more than repeating) right | — | Lyra's reading. NOT GitHub's phrasing; no claims about GitHub internal methods. Post also says diminishing returns after third run (not mentioned in text). |
+| 29 | Opening bridge: c-CRAB 137/234 all-four miss vs ~74 predicted; n_eff ≈ 1.5; Tham three tools missed same 3 issues | rows 8, 24, 25 | reused from draft; no new figures |
 
 **Deliberately excluded:** dev.to @_vjk "93.4% flagged by only one reviewer" (no verification record); Codzee 1/26 (vendor post, unverified); Imoto 22% (unverified); Stone per-model recall and p/(2−p) baseline comparison (my computation on a range); Briand 2000 (abstract-only); Kish-on-φ̄ ≈ 2.0 for Agrawal's six models (would invite chaining with Kohli 2.18); mammography 71→39% (unverified); Stone v2 numbers (33 artifacts; not read in full).
