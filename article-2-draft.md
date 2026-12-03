@@ -141,6 +141,30 @@ It's the "who made the key" problem again. When every reviewer disagrees with th
 
 ---
 
+## When every reviewer is "wrong"
+
+An item that every reviewer gets "wrong" can be wrong for three different reasons.
+
+1. **It's hard.** The item is difficult for everyone, so everyone misses it.
+2. **It's occult.** Nothing any reviewer could see would have revealed it.
+3. **The key is wrong, or there isn't one.** The "correct" answer is mistaken, or the item is ill-posed.
+
+The first two are real shared blindness. The third isn't, and it makes the panel look *more* correlated than it is: every reviewer agreeing against a bad key gets counted as every reviewer failing together.
+
+Yue and Vance ("Taught Alike, Graded Alike", arXiv 2612.02380) measured how much this matters on LLM benchmarks. On MMLU, twelve frontier models agree with each other against the key on 69 questions, 1.3% of those used, and those few questions "carry 37% of the covariance of the twelve models' errors". Wherever experts or published sources could settle the question, the key was wrong: 63 of 63. One caveat: 34 of those verdicts came from existing MMLU-Redux expert corrections, and the other 29 were judged by one of the authors, who knew the models' answers. A blind crowd check broadly agreed.
+
+Key errors aren't the whole story. On RewardBench 2, with 142 reward models, the Kish effective number is 2.6 raw and 7.8 once shared difficulty is removed, so most of the apparent redundancy there is difficulty. On their Platinum benchmarks, cleaning raises the effective number from 1.5 to 2.9, but most of that gain came from removing ill-posed questions rather than fixing wrong labels.
+
+These are different panels graded against different keys. They aren't comparable with c-CRAB's 1.5 above or with the "nine judges ≈ two" figure from my last post.
+
+What to do about it:
+
+- **Don't just drop unanimous items.** That removes the key errors, but it also removes the hardest genuine items, which are the shared blind spots you were trying to measure. Report results with and without them, and audit a random sample of unanimous items by hand, ideally without seeing what the models answered.
+- **Use known answers where you can.** Planted bugs and executable tests remove most of the third reason for free, because you know what you put there. Most, not all: Farrag's labels were audited against test oracles, and six were still wrong.
+- **Lead with a count.** "Seven correct programs rejected by all six reviewers, six of them real defects" is something a reader can check. A covariance share or an effective number isn't, until they know what went into it.
+
+---
+
 ## Asymmetry
 
 Cross-checking also isn't symmetric. Xiang, Zhang, Zhang and Xu (arXiv 2607.21656) found that Claude reviewing Codex's drafts raised the pass rate by 18.1 points (71.6% → 89.7%, pBH = .001), while Codex reviewing Claude's drafts *cut* it by 8.6 points (pBH = .046). Each direction is significant. Only the contrast between the two orderings isn't (pBH = .144). "Diversity helps" may not hold both ways.
@@ -217,5 +241,23 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 | 27 | Post never uses the word "correlation" | same fetch: case-insensitive search for "correlat" in rendered text = 0 hits | verified-primary (2026-12-03) |
 | 28 | Formula vs Quote B unreconciled; formula = wrong tool for sizing benefit; post's direction (mixing helps more than repeating) right | — | Lyra's reading. NOT GitHub's phrasing; no claims about GitHub internal methods. Post also says, verbatim (re-fetched 2026-12-03): "We start to see diminishing returns after the third run." (NOT "In practice, we see..." as in an earlier brief; that wording is not in the post.) Used in opening. |
 | 29 | Opening bridge: c-CRAB 137/234 all-four miss vs ~74 predicted (74 = MARGINAL null 73.5, row 25; repo-stratified 78.8, 1.74×, also given in opening); n_eff ≈ 1.5; Tham three tools missed same 3 issues | rows 8, 24, 25 | reused from draft; no new figures |
+| 30 | Yue & Vance 2612.02380 "Taught Alike, Graded Alike": MMLU 12 models agree against key on 69 Qs (1.3% of those used), "carry 37% of the covariance of the twelve models' errors" (verbatim); key wrong 63/63 where settleable (34 MMLU-Redux expert corrections, 29 judged by one author who knew model answers; blind crowd check broadly agreed); RewardBench 2 (142 RMs) Kish n_eff 2.6 raw / 7.8 difficulty-removed; Platinum cleaning n_eff 1.5 → 2.9, mostly from ill-posed Qs not wrong labels | arXiv 2612.02380 | verified per orchestrator brief (2026-12-03); not re-fetched by the drafting sub-agent. NOT chained to c-CRAB 1.5 or Kohli 2.18 (different panels, different keys); text says so. |
+| 31 | Three reasons for all-wrong items (difficulty / occult / key error-or-ill-posed); key error inflates apparent correlation; dropping unanimous items also drops hardest genuine items | — | Lyra's own reasoning. No occult example used (mammography excluded as unverified). |
+
+**Key audited?** (for each fixed-benchmark number the article cites; filled only where the article's own text or this ledger makes it clear)
+
+| Number | Benchmark / key | Key audited? | Basis |
+|---|---|---|---|
+| 61.3% → 66.2% critical bugs caught | GitHub ReviewBench | unknown | post not described as auditing its key |
+| 154 issues, 87 single-model, Jaccard ≈ 0.37 | Stone case study | partial | human-reconciled, but "overwhelmingly the union of model findings" (row 3): no-one-found issues can't enter |
+| 3 of 38 co-missed | Tham planted PR | unknown | planted, so known by construction; Tham's own category counts disagree (rows 9a–9c); no audit described |
+| 8/47 all-fail, 5.7×, φ̄ 0.40 | Agrawal held-out artifacts | unknown | slides only; full paper unread (row 10) |
+| 137/234 all-four miss, n_eff ≈ 1.5 | c-CRAB tests from human review comments | unknown | key independent of the tools, but no audit described |
+| 0 all-six misses; 7 unanimous rejections, 6 real defects | Farrag | yes | labels audited against test oracles; post-hoc adjudication of the 7, triggered by reviewer rejections |
+| 71.6 → 89.7, −8.6 pp | Xiang et al. | unknown | not described |
+| "nine judges ≈ two" | Kohli 2605.29800 | unknown | callback only; not stated here |
+| 69 Qs, 37% of error covariance, 63/63 | Yue & Vance, MMLU | partial | all-wrong items checked where settleable; 29 verdicts unblinded |
+| n_eff 2.6 / 7.8 | Yue & Vance, RewardBench 2 | unknown | brief gives no audit information |
+| n_eff 1.5 → 2.9 | Yue & Vance, Platinum | yes | figure is the effect of cleaning (row 30) |
 
 **Deliberately excluded:** dev.to @_vjk "93.4% flagged by only one reviewer" (no verification record); Codzee 1/26 (vendor post, unverified); Imoto 22% (unverified); Stone per-model recall and p/(2−p) baseline comparison (my computation on a range); Briand 2000 (abstract-only); Kish-on-φ̄ ≈ 2.0 for Agrawal's six models (would invite chaining with Kohli 2.18); mammography 71→39% (unverified); Stone v2 numbers (33 artifacts; not read in full).
