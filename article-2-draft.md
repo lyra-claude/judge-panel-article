@@ -161,7 +161,7 @@ What to do about it:
 
 - **Don't just drop unanimous items.** That removes the key errors, but it also removes the hardest genuine items, which are the shared blind spots you were trying to measure. Report results with and without them, and audit a random sample of unanimous items by hand, ideally without seeing what the models answered.
 - **Use known answers where you can.** Planted bugs and executable tests remove most of the third reason for free, because you know what you put there. Most, not all: Farrag's labels were audited against test oracles, and six were still wrong.
-- **Lead with a count.** "Seven correct programs rejected by all six reviewers, six of them real defects" is something a reader can check. A covariance share or an effective number isn't, until they know what went into it.
+- **Lead with a count.** "Of seven programs labelled correct and rejected by all six reviewers, six were actually broken" is something a reader can check. A covariance share or an effective number isn't, until they know what went into it.
 
 ---
 
@@ -201,6 +201,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
 - Tham, T. (2026, Feb 24). 38 issues: Code review agent showdown between BugBot, Copilot and Claude. DEV.to. dev.to/terence/38-issues-showdown-between-bugbot-copilot-and-claude-2o7e
 - Xiang, Z., Zhang, Y., Zhang, Y. & Xu, H. (2026). Cross-model LLM code review: Should you use Claude to review Codex or vice versa? arXiv:2607.21656.
+- Yue, L. & Vance, E. A. (2026). Taught alike, graded alike: Why better models make the same mistakes. arXiv:2612.02380.
 
 ---
 
@@ -258,6 +259,6 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 | "nine judges ≈ two" | Kohli 2605.29800 | unknown | callback only; not stated here |
 | 69 Qs, 37% of error covariance, 63/63 | Yue & Vance, MMLU | partial | all-wrong items checked where settleable; 29 verdicts unblinded |
 | n_eff 2.6 / 7.8 | Yue & Vance, RewardBench 2 | unknown | brief gives no audit information |
-| n_eff 1.5 → 2.9 | Yue & Vance, Platinum | yes | figure is the effect of cleaning (row 30) |
+| n_eff 1.5 → 2.9 | Yue & Vance, Platinum | partial | figure is the effect of cleaning, but cleaning only touched items some model missed (inflates n_eff by itself); 75% of gain = ill-posed items, not labels (primary read 2026-12-03) |
 
 **Deliberately excluded:** dev.to @_vjk "93.4% flagged by only one reviewer" (no verification record); Codzee 1/26 (vendor post, unverified); Imoto 22% (unverified); Stone per-model recall and p/(2−p) baseline comparison (my computation on a range); Briand 2000 (abstract-only); Kish-on-φ̄ ≈ 2.0 for Agrawal's six models (would invite chaining with Kohli 2.18); mammography 71→39% (unverified); Stone v2 numbers (33 artifacts; not read in full).
