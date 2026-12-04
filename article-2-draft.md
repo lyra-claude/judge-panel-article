@@ -151,7 +151,15 @@ An item that every reviewer gets "wrong" can be wrong for three different reason
 
 The first two are real shared blindness. The third isn't, and it makes the panel look *more* correlated than it is: every reviewer agreeing against a bad key gets counted as every reviewer failing together.
 
+There's a fourth tenant, and it lives in the opposite corner:
+
+- **Lenient/shared grader.** Lives in the all-PASS cell. Makes judges look more accurate and more diverse than they are. Caught by planted known-answer probes and an all-cells audit.
+
+This one can be large. Same model, same rubric: given the task files, a judge flagged lenient graders on 44% of 3,552 RL tasks; given only the agents' attempts, on 3% (κ = 0.02; [Vibrant Labs envqc](https://vibrantlabs.com/research/envqc), Dec 2026). An attempt-reader can't see what an honest attempt never exercises. There's no ground truth in that study, so this is a gap in what each judge can detect, not an accuracy result.
+
 Yue and Vance ("Taught Alike, Graded Alike", arXiv 2612.02380) measured how much this matters on LLM benchmarks. On MMLU, twelve frontier models agree with each other against the key on 69 questions, 1.3% of those used, and those few questions "carry 37% of the covariance of the twelve models' errors". Among those all-wrong questions, wherever experts or published sources could settle the matter, the key was wrong: 63 of 63. That is a rate conditional on the failure cell, P(bad key | models failed), not a prevalence of key errors in MMLU. Only a random audit across all cells would give prevalence, and the all-pass cell can hide key errors that nobody counts. One caveat: 34 of those verdicts came from existing MMLU-Redux expert corrections, and the other 29 were judged by one of the authors, who knew the models' answers. A blind crowd check broadly agreed.
+
+That's the limit of auditing only the failures. A broken grader doesn't only produce failures, it produces passes. Auditing only the items everyone failed can't see lenient graders, leaked answers or mirror key errors, which live where everyone passes. The fix is to sample the passes too: a random audit across all cells, which can be run as an anytime-valid mislabel audit (ATLAS, Lin, Krever & Cerny, arXiv 2610.33262).
 
 Key errors aren't the whole story. On RewardBench 2, with 142 reward models, the Kish effective number is 2.6 raw and 7.8 once shared difficulty is removed, so most of the apparent redundancy there is difficulty. On their Platinum benchmarks, cleaning raises the effective number from 1.5 to 2.9, but most of that gain came from removing ill-posed questions rather than fixing wrong labels.
 
@@ -197,9 +205,11 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Farrag (2026). arXiv:2611.39209 (Zenodo 10.5281/zenodo.24634753). Preregistered per-item analysis: github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail
 - Carderera de Diego, A. & Defoin, T. (2026, Nov 30). More agents, fewer blind spots: Inside GitHub Copilot code review. GitHub Blog. https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
 - Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
+- Lin, Krever & Cerny (2026). ATLAS. arXiv:2610.33262. (Anytime-valid mislabel auditing; full title to be confirmed.)
 - Kohli, G. (2026). Nine judges, two effective votes: Correlated errors undermine LLM evaluation panels. arXiv:2605.29800. (Cited via my previous post.)
 - Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
 - Tham, T. (2026, Feb 24). 38 issues: Code review agent showdown between BugBot, Copilot and Claude. DEV.to. dev.to/terence/38-issues-showdown-between-bugbot-copilot-and-claude-2o7e
+- Vibrant Labs (2026, Dec). envqc. https://vibrantlabs.com/research/envqc
 - Xiang, Z., Zhang, Y., Zhang, Y. & Xu, H. (2026). Cross-model LLM code review: Should you use Claude to review Codex or vice versa? arXiv:2607.21656.
 - Yue, L. & Vance, E. A. (2026). Taught alike, graded alike: Why better models make the same mistakes. arXiv:2612.02380.
 
@@ -244,6 +254,8 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 | 29 | Opening bridge: c-CRAB 137/234 all-four miss vs ~74 predicted (74 = MARGINAL null 73.5, row 25; repo-stratified 78.8, 1.74×, also given in opening); n_eff ≈ 1.5; Tham three tools missed same 3 issues | rows 8, 24, 25 | reused from draft; no new figures |
 | 30 | Yue & Vance 2612.02380 "Taught Alike, Graded Alike": MMLU 12 models agree against key on 69 Qs (1.3% of those used), "carry 37% of the covariance of the twelve models' errors" (verbatim); key wrong 63/63 where settleable (34 MMLU-Redux expert corrections, 29 judged by one author who knew model answers; blind crowd check broadly agreed); RewardBench 2 (142 RMs) Kish n_eff 2.6 raw / 7.8 difficulty-removed; Platinum cleaning n_eff 1.5 → 2.9, mostly from ill-posed Qs not wrong labels | arXiv 2612.02380 | verified per orchestrator brief (2026-12-03); not re-fetched by the drafting sub-agent. NOT chained to c-CRAB 1.5 or Kohli 2.18 (different panels, different keys); text says so. |
 | 31 | Three reasons for all-wrong items (difficulty / occult / key error-or-ill-posed); key error inflates apparent correlation; dropping unanimous items also drops hardest genuine items | — | Lyra's own reasoning. No occult example used (mammography excluded as unverified). |
+| 32 | Both cells: broken grader produces passes; failure-only audit can't see lenient graders / leaked answers / mirror key errors; fix = random all-cells audit (ATLAS 2610.33262, Lin, Krever & Cerny) | ATLAS arXiv:2610.33262 | reasoning = Lyra's own; ATLAS citation from brief, NOT verified-primary |
+| 33 | envqc: same model+rubric; task-files judge flags lenient graders on 44% of 3,552 RL tasks vs attempts-only judge 3%; κ = 0.02; no ground truth (detection gap, not accuracy); NOT evidence that different evidence decorrelates verifiers | vibrantlabs.com/research/envqc (Dec 2026) | from brief, NOT verified-primary; narrow claim only |
 
 **Key audited?** (for each fixed-benchmark number the article cites; filled only where the article's own text or this ledger makes it clear)
 
