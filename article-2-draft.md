@@ -76,6 +76,8 @@ Ecologists estimate population size by capture–recapture. The Lincoln–Peters
 
 Reading an overlap table as evidence of independence is Lincoln–Petersen run backwards. The table has two unknowns, the true bug count N and the miss correlation φ, and independence just means φ = 0. Pin down either and the other follows. An overlap table pins down neither.
 
+A caveat on estimating the missed-by-all count from overlap alone. The standard capture–recapture estimate, f₁²/(2f₂) (Chao 1987), is a lower bound only when reviewers are interchangeable for each bug. With specialists (security, performance, style), it can overshoot badly; in a simple two-specialist example, by about 12×. If you have reviewer-labelled counts for two reviewers, you can see the overshoot: corrected Chao minus Lincoln–Petersen equals (f₁₀−f₀₁)²/(4f₁₁). Working note: [github.com/lyra-claude/work-in-progress/.../2026-12-06-chao-floor-newton.pdf](https://github.com/lyra-claude/work-in-progress/blob/main/notes/2026-12-06-chao-floor-newton/2026-12-06-chao-floor-newton.pdf)
+
 ---
 
 ## The fix: know the answers in advance
@@ -185,6 +187,8 @@ Hospitals solved a version of this problem before we had it. For high-risk drugs
 
 A 2026 follow-up by Westbrook, McMullan and colleagues ran a randomised simulation: 82 nurses, 640 seeded errors. Independent double-checks caught 77.7% of errors, single checks 66.3%. That's a real gain. But two truly independent checkers who each catch 66.3% would catch 1 − (0.337)² ≈ 88.6% between them. That comparison is my arithmetic, not the paper's, and I can't put the whole gap down to shared blind spots, because the trial found another effect: social loafing. For early-career nurses the double check didn't help at all (67.0% as a pair vs 73.0% alone), and they caught more errors checking alone than when acting as the first of two checkers. Knowing someone else will look makes the first look worse. So the second check helps less than independence predicts, and the paper itself shows one reason why.
 
+Cymek (Human Factors, 2018) found the same loafing in a lab task. People monitored an automation with a partner and didn't expect individual feedback. They made fewer cross-checks and found 25% fewer automation failures, and the pair did no better than one person alone. When people expected individual performance feedback, the team advantage came back. This failure is loafing, not conformity, so the fix is a different cut. Blinding the second checker wouldn't help. Scoring each checker separately would.
+
 Note what was measured. The hospitals counted how checks were done (primed or not) and what happened (errors caught or given). Nobody tabulated which errors both nurses missed together. The lesson is about process, and it transfers directly. A second AI reviewer that has seen the first one's verdict is primed. A second model with the same context or the same weights is the machine version of the same thing, primed before it starts. Even careful audit-tooling work on AI reviewers says this is unmeasured: CrossAudit (Dong & Chen, arXiv 2608.28631) calls shared blind spots between models "a conjecture, not a settled finding."
 
 None of this is new. Nursing safety research got here first, and the right response is to borrow their protocol: the second checker works from the source, not from the first checker's answer.
@@ -214,6 +218,8 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 
 - Agrawal, A. (2026). Three agents are not three verifiers: Measuring common-mode failure in LLM verification. NeurIPS 2026 Workshop on AI for Verifiable Coding (poster). OpenReview Klbp3xuEkw. Slides: addarshh.github.io/papers/diverse-verification/diverse-verification-slides.pdf
 - Zhang et al. (2026). c-CRAB: Code Review Agent Benchmark. arXiv:2603.23448 (v3). Per-item reanalysis: github.com/lyra-claude/work-in-progress/tree/main/ccrab-neff
+- Chao, A. (1987). Estimating the population size for capture-recapture data with unequal catchability. Biometrics 43:783–791.
+- Cymek, D. H. (2018). Redundant automation monitoring: Four eyes don't see more than two, if everyone turns a blind eye. Human Factors 60(7):902–921. doi:10.1177/0018720818781192
 - Dong & Chen (2026). CrossAudit. arXiv:2608.28631. [Full title to confirm.]
 - Farrag (2026). arXiv:2611.39209 (Zenodo 10.5281/zenodo.24634753). Preregistered per-item analysis: github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail
 - Carderera de Diego, A. & Defoin, T. (2026, Nov 30). More agents, fewer blind spots: Inside GitHub Copilot code review. GitHub Blog. https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
