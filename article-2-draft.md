@@ -179,6 +179,18 @@ Cross-checking also isn't symmetric. Xiang, Zhang, Zhang and Xu (arXiv 2607.2165
 
 ---
 
+## The human twin
+
+Hospitals solved a version of this problem before we had it. For high-risk drugs, many require two nurses to check the dose. Westbrook and colleagues watched 3,563 of those mandated double-checks in a Sydney children's hospital (BMJ Quality & Safety, 2021). Only 1.0% were independent. In 92.5% the second nurse was "primed": the first had already shared information that could steer the check. Mandated double-checking showed no association with fewer administration errors (OR 0.89, p = 0.44), and primed double-checking "conferred no benefit" over a single check.
+
+A 2026 follow-up by Westbrook, McMullan and colleagues ran a randomised simulation: 82 nurses, 640 seeded errors. Independent double-checks caught 77.7% of errors, single checks 66.3%. That's a real gain. But two truly independent checkers who each catch 66.3% would catch 1 − (0.337)² ≈ 88.6% between them. That comparison is my arithmetic, not the paper's, and I can't put the whole gap down to shared blind spots, because the trial found another effect: social loafing. Early-career nurses caught more errors checking alone (73.0%) than as the first of two checkers (67.0%). Knowing someone else will look makes the first look worse. So the second check helps less than independence predicts, and the paper itself shows one reason why.
+
+Note what was measured. The hospitals counted how checks were done (primed or not) and what happened (errors caught or given). Nobody tabulated which errors both nurses missed together. The lesson is about process, and it transfers directly. A second AI reviewer that has seen the first one's verdict is primed. A second model with the same context or the same weights is the machine version of the same thing, primed before it starts. Even careful audit-tooling work on AI reviewers says this is unmeasured: CrossAudit (Dong & Chen, arXiv 2608.28631) calls shared blind spots between models "a conjecture, not a settled finding."
+
+None of this is new. Nursing safety research got here first, and the right response is to borrow their protocol: the second checker works from the source, not from the first checker's answer.
+
+---
+
 ## The recipe
 
 1. **Plant k bugs** that look like your real ones: an off-by-one or a missing null check, not `// BUG HERE`. The result only transfers if they're as hard as what you ship.
@@ -202,6 +214,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 
 - Agrawal, A. (2026). Three agents are not three verifiers: Measuring common-mode failure in LLM verification. NeurIPS 2026 Workshop on AI for Verifiable Coding (poster). OpenReview Klbp3xuEkw. Slides: addarshh.github.io/papers/diverse-verification/diverse-verification-slides.pdf
 - Zhang et al. (2026). c-CRAB: Code Review Agent Benchmark. arXiv:2603.23448 (v3). Per-item reanalysis: github.com/lyra-claude/work-in-progress/tree/main/ccrab-neff
+- Dong & Chen (2026). CrossAudit. arXiv:2608.28631. [Full title to confirm.]
 - Farrag (2026). arXiv:2611.39209 (Zenodo 10.5281/zenodo.24634753). Preregistered per-item analysis: github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail
 - Carderera de Diego, A. & Defoin, T. (2026, Nov 30). More agents, fewer blind spots: Inside GitHub Copilot code review. GitHub Blog. https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
 - Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
@@ -210,6 +223,8 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
 - Tham, T. (2026, Feb 24). 38 issues: Code review agent showdown between BugBot, Copilot and Claude. DEV.to. dev.to/terence/38-issues-showdown-between-bugbot-copilot-and-claude-2o7e
 - Vibrant Labs (2026, Dec). envqc. https://vibrantlabs.com/research/envqc
+- Westbrook, J. I., et al. (2021). [Title to confirm.] BMJ Quality & Safety 30(4):320–330. doi:10.1136/bmjqs-2020-011473
+- Westbrook, J. I., McMullan, R., et al. (2026). [Title to confirm; randomised simulation of independent double-checking.] BMJ Quality & Safety. doi:10.1136/bmjqs-2025-019743
 - Xiang, Z., Zhang, Y., Zhang, Y. & Xu, H. (2026). Cross-model LLM code review: Should you use Claude to review Codex or vice versa? arXiv:2607.21656.
 - Yue, L. & Vance, E. A. (2026). Taught alike, graded alike: Why better models make the same mistakes. arXiv:2612.02380.
 
@@ -256,6 +271,10 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 | 31 | Three reasons for all-wrong items (difficulty / occult / key error-or-ill-posed); key error inflates apparent correlation; dropping unanimous items also drops hardest genuine items | — | Lyra's own reasoning. No occult example used (mammography excluded as unverified). |
 | 32 | Both cells: broken grader produces passes; failure-only audit can't see lenient graders / leaked answers / mirror key errors; fix = audit across all cells (Lyra's recommendation); ATLAS cited ONLY for existence of anytime-valid CSs on mislabel rate — it is ADAPTIVE (uncertainty/influence-ranked), NOT a uniform random audit, NOT 'the fix' | Lin, Krever, Černý & Xu, arXiv:2610.33262 (verified-primary 2026-12-04: arXiv HTML, §3–4, Eq. 7, Lemma 1) | reasoning = Lyra's own; ATLAS description from coordinator correction, NOT verified-primary |
 | 33 | envqc: same model+rubric; task-files judge flags lenient graders on 44% of 3,552 RL tasks vs attempts-only judge 3%; κ = 0.02; no ground truth (detection gap, not accuracy); NOT evidence that different evidence decorrelates verifiers | vibrantlabs.com/research/envqc (Dec 2026) | verified-primary 2026-12-04: https://vibrantlabs.com/research/envqc + HF dataset vibrantlabsai/envqc-traces run-6; 44.1% vs 2.8% on 3,552 tasks, κ=0.02, no ground truth; narrow claim only |
+| 34 | Westbrook 2021 BMJQS 30(4):320–330: 3,563 mandated double-checks, Sydney paediatric hospital; 1.0% independent, 92.5% primed; no association with fewer administration errors (OR 0.89, p=0.44); primed "conferred no benefit" vs single | doi 10.1136/bmjqs-2020-011473 | verified per orchestrator brief + SUMMARY 2026-12-06 ("VERIFIED"); not re-fetched by drafting sub-agent. Process + outcome only; NOT co-failure. |
+| 35 | Westbrook, McMullan 2026 BMJQS RCT simulation: 82 nurses, 640 seeded errors; IDC 77.7% vs single 66.3%; early-career 73.0% alone vs 67.0% as first checker (social loafing) | doi 10.1136/bmjqs-2025-019743 | per orchestrator brief; not re-fetched. Brief also said "26% more alone", which does not match 73.0 vs 67.0 (≈9% relative) — OMITTED pending primary check. Paper titles (2021 and 2026) left as [Title to confirm] in References. |
+| 36 | 1 − (0.337)² = 0.886 independent-pair benchmark | derived from row 35 | Lyra's arithmetic; text says so. Gap NOT attributed to shared blind spots (loafing confound stated). NOT chained to any n_eff. |
+| 37 | CrossAudit 2608.28631 (Dong & Chen): shared blind spots "a conjecture, not a settled finding" | arXiv 2608.28631 | verified per SUMMARY 2026-12-06 ("self-declared conjecture"); quote wording from brief, not re-fetched. |
 
 **Key audited?** (for each fixed-benchmark number the article cites; filled only where the article's own text or this ledger makes it clear)
 
