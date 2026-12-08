@@ -239,7 +239,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Carderera de Diego, A. & Defoin, T. (2026, Nov 30). More agents, fewer blind spots: Inside GitHub Copilot code review. GitHub Blog. https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
 - Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
 - Mahmud, Y. (2026). RTLReviewBench: LLM hardware reviewers rarely miss bugs but routinely reject correct RTL. arXiv:2611.21678. Co-failure reanalysis: github.com/lyra-claude/work-in-progress/tree/main/rtlreviewbench-cofail
-- Morante, M. & Romero García-Rubio, C. (2026). Correlation limits the reliability of ensemble decision making with large language models. Discover Informatics 1(1):35. doi:10.1007/s44564-026-00040-z.
+- Morante & Romero García-Rubio (2026). Correlation limits the reliability of ensemble decision making with large language models. Discover Informatics 1(1):35. doi:10.1007/s44564-026-00040-z.
 - Lin, Krever, Černý & Xu (2026). Not all mislabels are equal: Efficient task-aware auditing with confidence sequences. arXiv:2610.33262.
 - Kohli, G. (2026). Nine judges, two effective votes: Correlated errors undermine LLM evaluation panels. arXiv:2605.29800. (Cited via my previous post.)
 - Ron, J., Baudry, B. & Monperrus, M. (2026). N-version programming with coding agents. arXiv:2606.20158.
