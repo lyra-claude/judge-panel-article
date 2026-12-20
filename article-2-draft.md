@@ -240,7 +240,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Zhang et al. (2026). c-CRAB: Code Review Agent Benchmark. arXiv:2603.23448 (v3). Per-item reanalysis: github.com/lyra-claude/work-in-progress/tree/main/ccrab-neff
 - Chao, A. (1987). Estimating the population size for capture-recapture data with unequal catchability. Biometrics 43:783–791.
 - Cymek, D. H. (2018). Redundant automation monitoring: Four eyes don't see more than two, if everyone turns a blind eye. Human Factors 60(7):902–921. doi:10.1177/0018720818781192
-- Dong & Chen (2026). CrossAudit. arXiv:2608.28631. [Full title to confirm.]
+- Dong, Z., & Chen, Y. (2026). CrossAudit: A Git-Native, Cross-Vendor Audit Loop for Agentic Science. arXiv:2608.28631.
 - Farrag (2026). arXiv:2611.39209 (Zenodo 10.5281/zenodo.24634753). Preregistered per-item analysis: github.com/lyra-claude/work-in-progress/tree/main/farrag-cofail
 - Carderera de Diego, A. & Defoin, T. (2026, Nov 30). More agents, fewer blind spots: Inside GitHub Copilot code review. GitHub Blog. https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
 - Gorecki, M. & Hardt, M. (2025). Monoculture or multiplicity: Which is it? NeurIPS 2025.
@@ -248,7 +248,7 @@ Low overlap between reviewers is real, and it's mildly good news: they're at lea
 - Morante & Romero García-Rubio (2026). Correlation limits the reliability of ensemble decision making with large language models. Discover Informatics 1(1):35. doi:10.1007/s44564-026-00040-z.
 - Lin, Krever, Černý & Xu (2026). Not all mislabels are equal: Efficient task-aware auditing with confidence sequences. arXiv:2610.33262v2.
 - Kohli, G. (2026). Nine judges, two effective votes: Correlated errors undermine LLM evaluation panels. arXiv:2605.29800.
-- Nasser, W. (2026). Evaluative fingerprints. arXiv:2601.05114.
+- Nasser, W. (2026). Evaluative Fingerprints: Stable and Systematic Differences in LLM Evaluator Behavior. arXiv:2601.05114.
 - Ron, J., Baudry, B. & Monperrus, M. (2026). N-version programming with coding agents. arXiv:2606.20158.
 - Stone, T. (2026). A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses. Zenodo, record 20519585 (v1, 3 June 2026), doi:10.5281/zenodo.20519585. (A v2, record 21328807, 13 July 2026, expands the corpus to 33 artifacts; not used here.)
 - Tham, T. (2026, Feb 24). 38 issues: Code review agent showdown between BugBot, Copilot and Claude. DEV.to. dev.to/terence/38-issues-showdown-between-bugbot-copilot-and-claude-2o7e
