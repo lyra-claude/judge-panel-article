@@ -110,4 +110,4 @@ Replaced with: "With specialists (security, performance, style), it can overshoo
 
 ## Proposed insert 2026-12-22
 - Jin & Chen 2508.12358 52.4%→11.0% GPT-4o HumanEval Direct→Full, Table 1: VERIFIED in full text 2026-12-22 (source: /home/lyra/projects/memory/reading/2026-12-22-wake-jinchen-waldrip-verify.md). Measures false rejection of correct code only; no cross-model joint-miss analysis. Do NOT cite the paper's "61 percentage points" (arithmetic error; actual 19.6pp).
-- Waldrip "Count the Kinds" quote, https://dev.to/imacto/count-the-kinds-29c4: PENDING raw-text check (it was read through a summarizer, one hop from the raw text).
+- Waldrip "Count the Kinds" quote, https://dev.to/imacto/count-the-kinds-29c4: VERIFIED (raw HTML 2026-12-22): exact phrase "second pass is not a second opinion" found by curl+grep.
