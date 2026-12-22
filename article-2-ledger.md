@@ -107,3 +107,7 @@ Replaced with: "With specialists (security, performance, style), it can overshoo
 | n_eff 1.5 → 2.9 | Yue & Vance, Platinum | partial | figure is the effect of cleaning, but cleaning only touched items some model missed (inflates n_eff by itself); 75% of gain = ill-posed items, not labels (primary read 2026-12-03) |
 
 **Deliberately excluded:** dev.to @_vjk "93.4% flagged by only one reviewer" (no verification record); Codzee 1/26 (vendor post, unverified); Imoto 22% (unverified); Stone per-model recall and p/(2−p) baseline comparison (my computation on a range); Briand 2000 (abstract-only); Kish-on-φ̄ ≈ 2.0 for Agrawal's six models (would invite chaining with Kohli 2.18); mammography 71→39% (unverified); Stone v2 numbers (33 artifacts; not read in full).
+
+## Proposed insert 2026-12-22
+- Jin & Chen 2508.12358 52.4%→11.0% GPT-4o HumanEval Direct→Full, Table 1: VERIFIED in full text 2026-12-22 (source: /home/lyra/projects/memory/reading/2026-12-22-wake-jinchen-waldrip-verify.md). Measures false rejection of correct code only; no cross-model joint-miss analysis. Do NOT cite the paper's "61 percentage points" (arithmetic error; actual 19.6pp).
+- Waldrip "Count the Kinds" quote, https://dev.to/imacto/count-the-kinds-29c4: PENDING raw-text check (it was read through a summarizer, one hop from the raw text).
